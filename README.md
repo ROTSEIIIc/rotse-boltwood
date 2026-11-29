@@ -185,6 +185,18 @@ crashes with only `code`); station code and plot colour max 20 characters. Repla
 the roof: otherwise pyobs-weather keeps showing the last values as GOOD when a station stops
 updating. Cloud and wind limits are still to be decided.
 
+Tried on a home test (2026-11-26; pouring water on the head) with pyobs-weather 2.2.5:
+
+* Put the evaluators on the `bw_*` station sensors. pyobs-weather never evaluates the "Average values"
+  station: evaluators there only draw the red band on the plot. For both, attach to both.
+* `rain` (`Boolean`, `invert: true`) alone reads GOOD when no value arrives (dead service, unplugged
+  adapter), so add `valid`. Same for `windspeed` (`SchmittTrigger`, the upstream default 35/45 km/h was used).
+  A wet head makes `sky` and `wind` 503 (`anemometer wet`), so `valid` on wind turns BAD while wet:
+  wanted, rain is bad then anyway.
+* `delay_good` 600 s on `bw_rain` keeps it BAD for 10 min after the rain stops.
+* Rain 0 → 1 showed in the service at once; pyobs-weather marked `bw_rain` BAD within ~1 min
+  (30 s station poll + 10 s evaluation).
+
 ---
 
 ## Configuration
