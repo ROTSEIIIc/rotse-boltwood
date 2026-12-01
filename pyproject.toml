@@ -1,6 +1,6 @@
 [project]
 name = "rotse-boltwood"
-version = "0.1.0"
+version = "1.0.0"
 description = "ROTSE-IIIc Boltwood Cloud Sensor II head over RS-485: JSON service + debug CLI"
 readme = "README.md"
 authors = [
